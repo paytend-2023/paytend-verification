@@ -1,0 +1,38 @@
+# Build
+target/
+*.class
+*.jar
+*.war
+
+# Maven
+.flattened-pom.xml
+.m2/
+.m2-local/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Legacy modules (consumed from CodeArtifact)
+paytend-base/
+paytend-base-console/
+paytend-base-job/
+paytend-base-server/
+paytend-common/
+paytend-samples/

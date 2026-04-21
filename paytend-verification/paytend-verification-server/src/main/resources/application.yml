@@ -1,0 +1,45 @@
+server:
+  port: 9921
+
+spring:
+  application:
+    name: paytend-verification-server
+  profiles:
+    active: local
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info,health,metrics,prometheus
+
+logging:
+  file:
+    path: ${LOG_PATH:logs}
+
+paytend:
+  verification:
+    execution:
+      cache-enabled: true
+      fallback-enabled: true
+      default-strict-mode: false
+    cache:
+      enabled: true
+      mode: memory
+      key-prefix: paytend:verification
+      iban-ttl-seconds: 604800
+      bic-ttl-seconds: 604800
+      card-bin-ttl-seconds: 604800
+      country-ttl-seconds: 604800
+      currency-ttl-seconds: 604800
+      phone-ttl-seconds: 86400
+      address-ttl-seconds: 86400
+      ip-ttl-seconds: 86400
+      name-match-ttl-seconds: 86400
+      composite-ttl-seconds: 86400

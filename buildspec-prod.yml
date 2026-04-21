@@ -1,0 +1,31 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: eu-central-1
+    JAVA_HOME: /usr/lib/jvm/java-17-amazon-corretto
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+
+  build:
+    commands:
+      - echo "Building Validation service (prod)..."
+      - mvn clean package -DskipTests -B
+
+  post_build:
+    commands:
+      - echo "Build completed at $(date)"
+      - cp paytend-verification/paytend-verification-server/target/paytend-verification-server.jar .
+
+artifacts:
+  files:
+    - paytend-verification-server.jar
+    - Dockerfile
+  discard-paths: no
+
+cache:
+  paths:
+    - '/root/.m2/**/*'

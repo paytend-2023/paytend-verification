@@ -1,0 +1,28 @@
+server:
+  port: 9921
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      timeout: 2s
+
+paytend:
+  verification:
+    execution:
+      cache-enabled: true
+      fallback-enabled: false
+      default-strict-mode: true
+    cache:
+      enabled: true
+      mode: redis
+      key-prefix: paytend:verification
+
+logging:
+  level:
+    root: WARN
+    com.paytend: INFO
+  file:
+    path: ${LOG_PATH:/app/logs}
